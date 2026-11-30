@@ -7,7 +7,7 @@
 <window>
     <defaultcontrol always="true">6</defaultcontrol>
     <coordinates>
-        <left>210</left>
+        <left>297</left>
         <top>150</top>
     </coordinates>
     <controls>
@@ -31,21 +31,21 @@
         <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>1500</width>
+            <width>1325</width>
             <height>780</height>
             <texture border="2">dialog-bg.png</texture>
         </control>
         <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>1500</width>
+            <width>1325</width>
             <height>70</height>
             <texture colordiffuse="FF2E7AA3">white.png</texture>
         </control>
         <control type="label" id="1">
             <left>30</left>
             <top>0</top>
-            <width>1360</width>
+            <width>1190</width>
             <height>70</height>
             <font>font32_title</font>
             <textcolor>FFFFFFFF</textcolor>
@@ -53,7 +53,7 @@
             <shadowcolor>FF000000</shadowcolor>
         </control>
         <control type="button" id="9">
-            <left>1425</left>
+            <left>1250</left>
             <top>10</top>
             <width>50</width>
             <height>50</height>
@@ -175,14 +175,14 @@
         <control type="image">
             <left>235</left>
             <top>80</top>
-            <width>1010</width>
+            <width>820</width>
             <height>680</height>
             <texture colordiffuse="66000000">white.png</texture>
         </control>
         <control type="list" id="6">
             <left>235</left>
             <top>80</top>
-            <width>1010</width>
+            <width>820</width>
             <height>680</height>
             <onleft>10</onleft>
             <onright>8</onright>
@@ -190,7 +190,7 @@
             <ondown>6</ondown>
             <pagecontrol>60</pagecontrol>
             <scrolltime>200</scrolltime>
-            <itemlayout height="125" width="1010">
+            <itemlayout height="125" width="820">
                 <control type="image">
                     <left>12</left>
                     <top>7</top>
@@ -202,7 +202,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>855</width>
+                    <width>665</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -212,18 +212,18 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>855</width>
+                    <width>665</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFA0A0A0</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
             </itemlayout>
-            <focusedlayout height="125" width="1010">
+            <focusedlayout height="125" width="820">
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>1010</width>
+                    <width>820</width>
                     <height>125</height>
                     <texture colordiffuse="FF2E7AA3">white.png</texture>
                     <visible>Control.HasFocus(6)</visible>
@@ -231,7 +231,7 @@
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>1010</width>
+                    <width>820</width>
                     <height>125</height>
                     <texture colordiffuse="30FFFFFF">white.png</texture>
                     <visible>!Control.HasFocus(6)</visible>
@@ -247,7 +247,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>855</width>
+                    <width>665</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -258,7 +258,7 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>855</width>
+                    <width>665</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -267,7 +267,7 @@
             </focusedlayout>
         </control>
         <control type="scrollbar" id="60">
-            <left>1239</left>
+            <left>1049</left>
             <top>80</top>
             <width>6</width>
             <height>680</height>
@@ -282,7 +282,7 @@
 
         <!-- vpravo -->
         <control type="button" id="8">
-            <left>1250</left>
+            <left>1075</left>
             <top>80</top>
             <width>230</width>
             <height>70</height>
@@ -297,7 +297,7 @@
             <onup>9</onup>
         </control>
         <control type="label" id="11">
-            <left>1250</left>
+            <left>1075</left>
             <top>170</top>
             <width>230</width>
             <height>200</height>
