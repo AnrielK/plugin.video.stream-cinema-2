@@ -37,6 +37,11 @@ def icon(key):
     return get_icon(ICON_PATH.PROVIDER.format(key))
 
 
+def logo(key):
+    """Široké logo pro levý panel Služby."""
+    return get_icon(ICON_PATH.PROVIDER.format('logo/' + key))
+
+
 def is_logged_in(key):
     if key == WEBSHARE:
         return bool(settings[SETTINGS.PROVIDER_LOGGED_IN])

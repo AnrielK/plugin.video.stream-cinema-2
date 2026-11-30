@@ -323,7 +323,7 @@ class StreamPicker:
         visible = services.visible_services(stream_list)
         if not visible:
             return None
-        items = [{'key': k, 'label': services.label(k), 'icon': services.icon(k),
+        items = [{'key': k, 'label': services.label(k), 'icon': services.icon(k), 'logo': services.logo(k),
                   'streams': list(streams), 'sort': sort_it} for k, streams in visible]
         keys = [i['key'] for i in items]
         tab = settings[SETTINGS.STREAM_PROVIDER_TAB]
