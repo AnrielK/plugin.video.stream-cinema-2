@@ -125,9 +125,8 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
         services_list = self.getControl(self.SERVICES_ID)
         services_list.reset()
         for s in self.services:
-            item = xbmcgui.ListItem(label=s['label'])  # zobrazuje se jen ikona, počet je pod Zrušit
-            art = s.get('logo') or s['icon']
-            item.setArt({'icon': art, 'thumb': art})
+            # tlačítko jen s názvem (Webshare / Fastshare / Hellspy), počet je pod Zrušit
+            item = xbmcgui.ListItem(label=s['label'].split('.')[0])
             services_list.addItem(item)
         services_list.selectItem(self.active)
         self._activate(self.active)

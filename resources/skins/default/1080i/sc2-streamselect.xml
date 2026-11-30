@@ -68,7 +68,7 @@
             <ondown>8</ondown>
         </control>
 
-        <!-- Služby: tlačítka jako Zrušit (logo poskytovatele, aktivní má oranžový proužek) -->
+        <!-- Služby: tlačítka jako Zrušit (název poskytovatele, aktivní oranžově s proužkem) -->
         <control type="list" id="10">
             <left>20</left>
             <top>80</top>
@@ -95,14 +95,29 @@
                     <texture colordiffuse="FFFFB020">white.png</texture>
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
-                <control type="image">
-                    <left>16</left>
-                    <top>8</top>
-                    <width>172</width>
-                    <height>54</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture>$INFO[ListItem.Icon]</texture>
-                    <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true)">Conditional</animation>
+                <control type="label">
+                    <left>10</left>
+                    <top>0</top>
+                    <width>180</width>
+                    <height>70</height>
+                    <font>font13</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEqual(ListItem.Property(active),true)</visible>
+                </control>
+                <control type="label">
+                    <left>10</left>
+                    <top>0</top>
+                    <width>180</width>
+                    <height>70</height>
+                    <font>font13</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFB020</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
             </itemlayout>
             <focusedlayout height="80" width="200">
@@ -129,14 +144,29 @@
                     <texture colordiffuse="FFFFB020">white.png</texture>
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
-                <control type="image">
-                    <left>16</left>
-                    <top>8</top>
-                    <width>172</width>
-                    <height>54</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture>$INFO[ListItem.Icon]</texture>
-                    <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true) + !Control.HasFocus(10)">Conditional</animation>
+                <control type="label">
+                    <left>10</left>
+                    <top>0</top>
+                    <width>180</width>
+                    <height>70</height>
+                    <font>font13</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEqual(ListItem.Property(active),true)</visible>
+                </control>
+                <control type="label">
+                    <left>10</left>
+                    <top>0</top>
+                    <width>180</width>
+                    <height>70</height>
+                    <font>font13</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFB020</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
             </focusedlayout>
         </control>
