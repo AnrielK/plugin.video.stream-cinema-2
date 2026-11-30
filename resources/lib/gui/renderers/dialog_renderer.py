@@ -101,7 +101,6 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
     CLOSE_ID = 9
     SERVICES_ID = 10
     INFO_ID = 11
-    SERVICES_HEADING_ID = 12
 
     XML = 'sc2-streamselect.xml'
 
@@ -122,14 +121,12 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
         return result
 
     def onInit(self):
-        self.getControl(self.SERVICES_HEADING_ID).setLabel(get_string(LANG.SERVICES))
         self.getControl(self.CANCEL_ID).setLabel(xbmc.getLocalizedString(222))
         services_list = self.getControl(self.SERVICES_ID)
         services_list.reset()
         for s in self.services:
-            item = xbmcgui.ListItem(label=s['label'])  # zobrazuje se jen ikona, počet je pod Zrušit
-            art = s.get('logo') or s['icon']
-            item.setArt({'icon': art, 'thumb': art})
+            # tlačítko jen s názvem (Webshare / Fastshare / Hellspy), počet je pod Zrušit
+            item = xbmcgui.ListItem(label=s['label'].split('.')[0])
             services_list.addItem(item)
         services_list.selectItem(self.active)
         self._activate(self.active)
