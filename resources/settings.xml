@@ -104,18 +104,18 @@
         <setting id="provider.logged_in" type="bool" default="false" enable="false" visible="false" />
         <setting id="provider.username_hash" type="text" enable="false" visible="false" />
         <setting type="action" label="30134" visible="eq(-5,0)" action="RunPlugin(plugin://plugin.video.stream-cinema-2-release/command/?command=set-provider-credentials)"/>
-        <setting label="30000" type="lsep" visible="eq(-6,0)" />
-        <setting id="provider.vip_duration" type="text" label="30131" enable="false" visible="eq(-7,0)" />
-        <setting id="provider.token" type="text" label="30121" default="" option="hidden" enable="false" visible="eq(-8,0)" />
-        <setting type="action" label="30125" visible="eq(-9,0)" action="RunPlugin(plugin://plugin.video.stream-cinema-2-release/command/?command=refresh-provider-token)"/>
-        <setting id="last_vip_check" type="date" visible="false" enable="false"/>
-        <setting id="fastshare.username" type="text" label="30101" default="" enable="false" visible="eq(-11,1)" />
-        <setting id="fastshare.password" type="text" label="30102" default="" option="hidden" enable="false" visible="eq(-12,1)" />
+        <setting id="fastshare.username" type="text" label="30101" default="" enable="false" visible="eq(-6,1)" />
+        <setting id="fastshare.password" type="text" label="30102" default="" option="hidden" enable="false" visible="eq(-7,1)" />
         <setting id="fastshare.hash" type="text" default="" visible="false" enable="false" />
-        <setting type="action" label="32501" visible="eq(-14,1)" action="RunPlugin(plugin://plugin.video.stream-cinema-2-release/command/?command=set-fastshare-credentials)"/>
-        <setting label="32513" type="lsep" visible="eq(-15,2)" />
-        <setting id="hellspy.enabled" type="bool" label="32514" default="true" visible="eq(-16,2)" />
-        <setting id="stream_provider_tab" type="text" default="" visible="false" enable="false" />
+        <setting type="action" label="32501" visible="eq(-9,1)" action="RunPlugin(plugin://plugin.video.stream-cinema-2-release/command/?command=set-fastshare-credentials)"/>
+        <setting id="hellspy.info" type="text" label="32513" default="" enable="false" visible="eq(-10,2)" />
+        <setting id="hellspy.enabled" type="bool" label="32514" default="true" visible="eq(-11,2)" />
+        <setting id="stream_service" type="text" default="" visible="false" enable="false" />
+        <setting label="30000" type="lsep" visible="eq(-13,0)" />
+        <setting id="provider.vip_duration" type="text" label="30131" enable="false" visible="eq(-14,0)" />
+        <setting id="provider.token" type="text" label="30121" default="" option="hidden" enable="false" visible="eq(-15,0)" />
+        <setting type="action" label="30125" visible="eq(-16,0)" action="RunPlugin(plugin://plugin.video.stream-cinema-2-release/command/?command=refresh-provider-token)"/>
+        <setting id="last_vip_check" type="date" visible="false" enable="false"/>
     </category>
 
     <!-- Trakt -->

@@ -869,7 +869,7 @@ class SETTINGS:
     FASTSHARE_USERNAME = 'fastshare.username'
     FASTSHARE_PASSWORD = 'fastshare.password'
     FASTSHARE_HASH = 'fastshare.hash'
-    STREAM_PROVIDER_TAB = 'stream_provider_tab'
+    STREAM_PROVIDER_TAB = 'stream_service'  # poslední služba v okně streamů
     HELLSPY_ENABLED = 'hellspy.enabled'
     SHOW_CODEC = 'show_codec'
     SHOW_BITRATE = 'show_bitrate'
