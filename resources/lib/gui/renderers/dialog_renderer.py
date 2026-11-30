@@ -101,7 +101,6 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
     CLOSE_ID = 9
     SERVICES_ID = 10
     INFO_ID = 11
-    SERVICES_HEADING_ID = 12
 
     XML = 'sc2-streamselect.xml'
 
@@ -122,7 +121,6 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
         return result
 
     def onInit(self):
-        self.getControl(self.SERVICES_HEADING_ID).setLabel(get_string(LANG.SERVICES))
         self.getControl(self.CANCEL_ID).setLabel(xbmc.getLocalizedString(222))
         services_list = self.getControl(self.SERVICES_ID)
         services_list.reset()
