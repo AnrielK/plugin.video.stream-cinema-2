@@ -68,7 +68,7 @@
             <ondown>8</ondown>
         </control>
 
-        <!-- Služby (jen ikony) -->
+        <!-- Služby (loga) -->
         <control type="label" id="12">
             <left>20</left>
             <top>80</top>
@@ -114,10 +114,10 @@
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
                 <control type="image">
-                    <left>40</left>
-                    <top>10</top>
-                    <width>120</width>
-                    <height>90</height>
+                    <left>12</left>
+                    <top>15</top>
+                    <width>180</width>
+                    <height>80</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[ListItem.Icon]</texture>
                     <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true)">Conditional</animation>
@@ -141,10 +141,10 @@
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
                 <control type="image">
-                    <left>40</left>
-                    <top>10</top>
-                    <width>120</width>
-                    <height>90</height>
+                    <left>12</left>
+                    <top>15</top>
+                    <width>180</width>
+                    <height>80</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[ListItem.Icon]</texture>
                     <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true) + !Control.HasFocus(10)">Conditional</animation>
