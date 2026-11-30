@@ -3521,3 +3521,35 @@ msgstr ""
 msgctxt "#32506"
 msgid "Switch stream provider"
 msgstr ""
+
+msgctxt "#32510"
+msgid "Hellspy.to"
+msgstr ""
+
+msgctxt "#32511"
+msgid "Services"
+msgstr ""
+
+msgctxt "#32512"
+msgid "This service has no streams for this title"
+msgstr ""
+
+msgctxt "#32513"
+msgid "Hellspy needs no account"
+msgstr ""
+
+msgctxt "#32514"
+msgid "Use Hellspy"
+msgstr ""
+
+msgctxt "#32515"
+msgid "Hellspy file is not available"
+msgstr ""
+
+msgctxt "#32516"
+msgid "Hellspy is limiting requests, try again in a few minutes"
+msgstr ""
+
+msgctxt "#32517"
+msgid "Streams: {count}"
+msgstr ""

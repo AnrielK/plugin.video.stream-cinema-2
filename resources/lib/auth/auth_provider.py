@@ -2,7 +2,7 @@ import time
 from datetime import datetime
 
 from resources.lib.compatibility import HTTP_PROTOCOL
-from resources.lib.const import LANG, STRINGS, SETTINGS, GENERAL, PROTOCOL
+from resources.lib.const import LANG, STRINGS, SETTINGS, GENERAL, PROTOCOL, PROVIDER
 from resources.lib.gui.info_dialog import InfoDialog
 from resources.lib.gui.renderers.dialog_renderer import DialogRenderer
 from resources.lib.kodilogging import logger
@@ -106,7 +106,7 @@ class AuthProvider:
                 password, token = self.password_check(username, salt)
                 if password and token:
                     settings[SETTINGS.PROVIDER_USERNAME] = username
-                    settings[SETTINGS.PROVIDER_USERNAME_HASH] = hash_username(username, settings[SETTINGS.PROVIDER_NAME])
+                    settings[SETTINGS.PROVIDER_USERNAME_HASH] = hash_username(username, PROVIDER.WEBSHARE)
                     settings[SETTINGS.PROVIDER_PASSWORD] = password
                     settings[SETTINGS.PROVIDER_TOKEN] = token
                     settings[SETTINGS.PROVIDER_LOGGED_IN] = True

@@ -11,7 +11,7 @@ from resources.lib.gui.directory_items import InfoDialog, MediaItem
 from resources.lib.gui.renderers.dialog_renderer import DialogRenderer
 from resources.lib.gui.renderers.media_info_renderer import MediaInfoRenderer
 from resources.lib.kodilogging import logger
-from resources.lib.providers import fastshare
+from resources.lib.providers import fastshare, hellspy, services
 from resources.lib.providers.webshare import ERROR_CODE
 from resources.lib.routing.router import router
 from resources.lib.storage.settings import settings
@@ -42,6 +42,9 @@ class StreamPicker:
         handle, stream = args[0], args[1]
         if fastshare.is_fastshare(stream):
             return self.fastshare_process_stream(*args)
+        if hellspy.is_hellspy(stream):
+            # Hellspy nepotřebuje účet
+            return self.stream_action_map[args[3]](handle, stream, args[2])
         self.permission_map_playback[settings[SETTINGS.PROVIDER_LOGGED_IN]](*args)
 
     def fastshare_process_stream(self, handle, stream, media_id, action):
@@ -70,8 +73,8 @@ class StreamPicker:
         stream_url, subtitles_url = self.get_stream_url(handle, stream, DOWNLOAD_TYPE.FILE_DOWNLOAD, True)
         if not stream_url:
             return
-        if fastshare.is_fastshare(stream):
-            # download_url Fastshare nemá v cestě příponu, vezmi ji z názvu souboru
+        if fastshare.is_fastshare(stream) or hellspy.is_hellspy(stream):
+            # download_url Fastshare/Hellspy nemá v cestě příponu, vezmi ji z názvu souboru
             extension = os.path.splitext(stream.get('name') or '')[1] or '.mkv'
         else:
             a = Url.urlparse(stream_url)
@@ -142,9 +145,22 @@ class StreamPicker:
             return stream_url, self._subtitles_url(stream)
         return stream_url
 
+    def get_hellspy_stream_url(self, handle, stream, with_subs_url=False):
+        stream_url, error = hellspy.resolve(stream.get('download_url'))
+        if not stream_url:
+            msg = LANG.HELLSPY_RATE_LIMITED if error == hellspy.RATE_LIMITED else LANG.HELLSPY_STREAM_UNAVAILABLE
+            DialogRenderer.ok(get_string(LANG.MISSING_STREAM_TITLE), get_string(msg))
+            router.set_resolved_url(handle)
+            return (None, "") if with_subs_url else None
+        if with_subs_url:
+            return stream_url, self._subtitles_url(stream)
+        return stream_url
+
     def get_stream_url(self, handle, stream, download_type, with_subs_url = False):
         if fastshare.is_fastshare(stream):
             return self.get_fastshare_stream_url(handle, stream, with_subs_url)
+        if hellspy.is_hellspy(stream):
+            return self.get_hellspy_stream_url(handle, stream, with_subs_url)
         salt = self._plugin_core.provider.file_password_salt(stream.get('ident'))
         password = None
         subtitles_url = ""
@@ -300,29 +316,51 @@ class StreamPicker:
 
     @staticmethod
     def choose_stream(stream_list, sort_it=True):
-        fs = [s for s in stream_list if fastshare.is_fastshare(s)]
-        ws = [s for s in stream_list if not fastshare.is_fastshare(s)]
-        if not fs or not ws:
-            heading = get_string(LANG.FASTSHARE) if fs else None
-            return DialogRenderer.choose_video_stream(stream_list, sort_it, heading_suffix=heading)
+        """
+        Okno výběru streamu s panelem Služby vlevo (přihlášení poskytovatelé
+        a počet jejich streamů). Kliknutím na službu se přepnou streamy.
+        """
+        visible = services.visible_services(stream_list)
+        if not visible:
+            return None
+        items = [{'key': k, 'label': services.label(k), 'icon': services.icon(k),
+                  'streams': list(streams), 'sort': sort_it} for k, streams in visible]
+        keys = [i['key'] for i in items]
+        tab = settings[SETTINGS.STREAM_PROVIDER_TAB]
+        if tab in keys and items[keys.index(tab)]['streams']:
+            active = keys.index(tab)
+        else:
+            active = next((i for i, it in enumerate(items) if it['streams']), 0)
+        try:
+            from resources.lib.gui.renderers.dialog_renderer import ServicesStreamDialog
+            ret = ServicesStreamDialog.show(items, active)
+            if ret is None:
+                return None
+            service_index, stream_index = ret
+            settings[SETTINGS.STREAM_PROVIDER_TAB] = items[service_index]['key']
+            return [items[service_index]['streams'][stream_index]]
+        except Exception as e:
+            logger.error('ServicesStreamDialog failed, falling back: %s' % e)
+        return StreamPicker._choose_stream_fallback(items, active, sort_it)
 
-        # Obojí k dispozici: zobraz jednoho poskytovatele, první položka přepíná na druhého.
-        tab = settings[SETTINGS.STREAM_PROVIDER_TAB] or 'webshare'
+    @staticmethod
+    def _choose_stream_fallback(items, active, sort_it):
+        """Záloha bez vlastního okna: jedna služba v seznamu, ostatní jako první položky."""
         while True:
-            if tab == 'fastshare':
-                current, other_label = fs, get_string(LANG.SHOW_WEBSHARE_STREAMS).format(count=len(ws))
-                suffix, other_icon = get_string(LANG.FASTSHARE), 'webshare'
-            else:
-                current, other_label = ws, get_string(LANG.SHOW_FASTSHARE_STREAMS).format(count=len(fs))
-                suffix, other_icon = get_string(LANG.WEBSHARE_CZ), 'fastshare'
-            other_name = get_string(LANG.WEBSHARE_CZ) if other_icon == 'webshare' else get_string(LANG.FASTSHARE)
-            other_count = len(ws) if other_icon == 'webshare' else len(fs)
-            toggle = ('{0} ({1})'.format(other_name, other_count), other_label,
-                      get_string(LANG.SWITCH_STREAM_PROVIDER), get_icon(ICON_PATH.PROVIDER.format(other_icon)))
-            ret = DialogRenderer.choose_video_stream(current, sort_it, extra_first=toggle, heading_suffix=suffix)
+            current = items[active]
+            toggles = [(i, it) for i, it in enumerate(items) if i != active and it['streams']]
+            if not toggles:
+                return DialogRenderer.choose_video_stream(current['streams'], sort_it,
+                                                          heading_suffix=current['label'])
+            i, other = toggles[0]
+            toggle = ('{0} ({1})'.format(other['label'], len(other['streams'])),
+                      '{0} ({1})'.format(other['label'], len(other['streams'])),
+                      get_string(LANG.SWITCH_STREAM_PROVIDER), other['icon'])
+            ret = DialogRenderer.choose_video_stream(current['streams'], sort_it, extra_first=toggle,
+                                                     heading_suffix=current['label'])
             if ret is DialogRenderer.TOGGLE:
-                tab = 'webshare' if tab == 'fastshare' else 'fastshare'
-                settings[SETTINGS.STREAM_PROVIDER_TAB] = tab
+                active = i
+                settings[SETTINGS.STREAM_PROVIDER_TAB] = other['key']
                 continue
             return ret
 
@@ -348,7 +386,8 @@ class StreamPicker:
     def get_and_select_stream(self, url, force, action):
         stream_list = self.get_streams(url)
         if stream_list:
-            return self.select_stream(StreamPicker.filter_streams(stream_list), force, action)
+            stream_list = services.usable_streams(StreamPicker.filter_streams(stream_list))
+            return self.select_stream(stream_list, force, action)
 
     @staticmethod
     def is_hdr(video):

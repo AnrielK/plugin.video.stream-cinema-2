@@ -3404,3 +3404,35 @@ msgstr "Fastshare stream není dostupný"
 msgctxt "#32506"
 msgid "Switch stream provider"
 msgstr "Přepnout poskytovatele streamů"
+
+msgctxt "#32510"
+msgid "Hellspy.to"
+msgstr ""
+
+msgctxt "#32511"
+msgid "Services"
+msgstr "Služby"
+
+msgctxt "#32512"
+msgid "This service has no streams for this title"
+msgstr "Tato služba nemá pro titul žádné streamy"
+
+msgctxt "#32513"
+msgid "Hellspy needs no account"
+msgstr "Hellspy nepotřebuje účet"
+
+msgctxt "#32514"
+msgid "Use Hellspy"
+msgstr "Používat Hellspy"
+
+msgctxt "#32515"
+msgid "Hellspy file is not available"
+msgstr "Hellspy soubor není dostupný"
+
+msgctxt "#32516"
+msgid "Hellspy is limiting requests, try again in a few minutes"
+msgstr "Hellspy omezuje počet požadavků, zkuste to za pár minut"
+
+msgctxt "#32517"
+msgid "Streams: {count}"
+msgstr "Nalezeno streamů: {count}"
