@@ -90,6 +90,82 @@ class StreamSelectDialog(xbmcgui.WindowXMLDialog):
             self.close()
 
 
+class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
+    """
+    Výběr streamu s panelem „Služby“ vlevo (vzhled jako okno titulků CineSubs).
+    Vlevo jsou přihlášení poskytovatelé, kliknutím se uprostřed zobrazí jejich streamy.
+    """
+    HEADING_ID = 1
+    LIST_ID = 6
+    CANCEL_ID = 8
+    CLOSE_ID = 9
+    SERVICES_ID = 10
+    INFO_ID = 11
+    SERVICES_HEADING_ID = 12
+
+    XML = 'sc2-streamselect.xml'
+
+    @staticmethod
+    def show(services, active_index):
+        """
+        services: seznam dictů {key, label, icon, streams}
+        Vrací (index služby, index streamu v services[i]['streams']) nebo None.
+        """
+        from resources.lib.const import ADDON
+        d = ServicesStreamDialog(ServicesStreamDialog.XML, ADDON.getAddonInfo('path'), 'default', '1080i')
+        d.services = services
+        d.active = active_index
+        d.result = None
+        d.doModal()
+        result = d.result
+        del d
+        return result
+
+    def onInit(self):
+        self.getControl(self.SERVICES_HEADING_ID).setLabel(get_string(LANG.SERVICES))
+        self.getControl(self.CANCEL_ID).setLabel(xbmc.getLocalizedString(222))
+        services_list = self.getControl(self.SERVICES_ID)
+        services_list.reset()
+        for s in self.services:
+            item = xbmcgui.ListItem(label='{0} ({1})'.format(s['label'], len(s['streams'])))
+            item.setArt({'icon': s['icon'], 'thumb': s['icon']})
+            services_list.addItem(item)
+        services_list.selectItem(self.active)
+        self._activate(self.active)
+
+    def _activate(self, index):
+        self.active = index
+        services_list = self.getControl(self.SERVICES_ID)
+        for i in range(services_list.size()):
+            services_list.getListItem(i).setProperty('active', 'true' if i == index else 'false')
+        service = self.services[index]
+        self.getControl(self.HEADING_ID).setLabel(
+            '{0} - {1}'.format(get_string(LANG.CHOOSE_STREAM), service['label']))
+        items, _ = DialogRenderer.build_stream_items(service['streams'], service.get('sort', True))
+        service['sort'] = False  # seřazeno jen poprvé, indexy pak sedí
+        lst = self.getControl(self.LIST_ID)
+        lst.reset()
+        if items:
+            lst.addItems(items)
+            self.getControl(self.INFO_ID).setLabel(
+                get_string(LANG.STREAMS_FOUND).format(count=len(items)))
+            self.setFocusId(self.LIST_ID)
+        else:
+            self.getControl(self.INFO_ID).setLabel(get_string(LANG.NO_STREAMS_FOR_SERVICE))
+            self.setFocusId(self.SERVICES_ID)
+
+    def onClick(self, control_id):
+        if control_id == self.SERVICES_ID:
+            self._activate(self.getControl(self.SERVICES_ID).getSelectedPosition())
+        elif control_id == self.LIST_ID:
+            pos = self.getControl(self.LIST_ID).getSelectedPosition()
+            if pos >= 0:
+                self.result = (self.active, pos)
+                self.close()
+        elif control_id in (self.CANCEL_ID, self.CLOSE_ID):
+            self.close()
+
+
 class DialogRenderer:
     TOGGLE = object()  # choose_video_stream: vybrána přepínací položka (Webshare/Fastshare)
 
@@ -258,7 +334,8 @@ class DialogRenderer:
         return processed_video
 
     @staticmethod
-    def choose_video_stream(streams, sort_it=True, extra_first=None, heading_suffix=None):
+    def build_stream_items(streams, sort_it=True):
+        """Seřadí `streams` (na místě) a vrátí (ListItemy, is_compact)."""
         stream_labels = []
         if sort_it:
             streams.sort(key=lambda d: d.get('date_added', 0))
@@ -376,7 +453,11 @@ class DialogRenderer:
                                                  stream_label['3d']),
                 })
             list_items.append(inner_item)
+        return list_items, is_compact
 
+    @staticmethod
+    def choose_video_stream(streams, sort_it=True, extra_first=None, heading_suffix=None):
+        list_items, is_compact = DialogRenderer.build_stream_items(streams, sort_it)
         heading = get_string(LANG.CHOOSE_STREAM)
         if heading_suffix:
             heading = '{0} - {1}'.format(heading, heading_suffix)

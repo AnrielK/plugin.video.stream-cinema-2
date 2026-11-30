@@ -1,4 +1,4 @@
-from resources.lib.const import ROUTE, SETTINGS
+from resources.lib.const import ROUTE, SETTINGS, PROVIDER
 from resources.lib.gui.renderers.dialog_renderer import DialogRenderer
 from resources.lib.kodilogging import service_logger
 from resources.lib.services import Service
@@ -27,9 +27,10 @@ class SettingsService(Service):
 
     def init(self):
         username = self.settings[SETTINGS.PROVIDER_USERNAME]
-        provider = self.settings[SETTINGS.PROVIDER_NAME]
-        if not self.settings[SETTINGS.PROVIDER_USERNAME_HASH] and username and provider:
-            self.settings[SETTINGS.PROVIDER_USERNAME_HASH] = hash_username(username, provider)
+        # Sůl je vždy Webshare – provider.name teď jen přepíná zobrazené nastavení
+        # (Webshare / Fastshare / Hellspy), hash se ale počítá z Webshare účtu.
+        if not self.settings[SETTINGS.PROVIDER_USERNAME_HASH] and username:
+            self.settings[SETTINGS.PROVIDER_USERNAME_HASH] = hash_username(username, PROVIDER.WEBSHARE)
         try:
             self.update_video_cache_free()
         except:

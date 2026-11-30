@@ -8,10 +8,9 @@ select_providers = {
 
 
 def get_provider():
-    for lang_id, p in select_providers.items():
-        if lang_id == settings[SETTINGS.PROVIDER_NAME]:
-            return p
-    return list(select_providers.items()).pop(0)[1]
+    # Hlavní (účtový) poskytovatel je vždy Webshare. Volba „Poskytovatel“ v nastavení
+    # jen přepíná, čí přihlášení se zobrazuje; Fastshare/Hellspy řeší stream_picker.
+    return select_providers[PROVIDER.WEBSHARE]
 
 
 provider = get_provider()
