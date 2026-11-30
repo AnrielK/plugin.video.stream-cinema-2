@@ -175,14 +175,14 @@
         <control type="image">
             <left>235</left>
             <top>80</top>
-            <width>1002</width>
+            <width>1010</width>
             <height>680</height>
             <texture colordiffuse="66000000">white.png</texture>
         </control>
         <control type="list" id="6">
             <left>235</left>
             <top>80</top>
-            <width>1002</width>
+            <width>1010</width>
             <height>680</height>
             <onleft>10</onleft>
             <onright>8</onright>
@@ -190,7 +190,7 @@
             <ondown>6</ondown>
             <pagecontrol>60</pagecontrol>
             <scrolltime>200</scrolltime>
-            <itemlayout height="125" width="1002">
+            <itemlayout height="125" width="1010">
                 <control type="image">
                     <left>12</left>
                     <top>7</top>
@@ -202,7 +202,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>847</width>
+                    <width>855</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -212,18 +212,18 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>847</width>
+                    <width>855</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFA0A0A0</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
             </itemlayout>
-            <focusedlayout height="125" width="1002">
+            <focusedlayout height="125" width="1010">
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>1002</width>
+                    <width>1010</width>
                     <height>125</height>
                     <texture colordiffuse="FF2E7AA3">white.png</texture>
                     <visible>Control.HasFocus(6)</visible>
@@ -231,7 +231,7 @@
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>1002</width>
+                    <width>1010</width>
                     <height>125</height>
                     <texture colordiffuse="30FFFFFF">white.png</texture>
                     <visible>!Control.HasFocus(6)</visible>
@@ -247,7 +247,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>847</width>
+                    <width>855</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -258,7 +258,7 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>847</width>
+                    <width>855</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFFFFFFF</textcolor>
@@ -267,9 +267,9 @@
             </focusedlayout>
         </control>
         <control type="scrollbar" id="60">
-            <left>1237</left>
+            <left>1239</left>
             <top>80</top>
-            <width>8</width>
+            <width>6</width>
             <height>680</height>
             <texturesliderbackground colordiffuse="20FFFFFF">white.png</texturesliderbackground>
             <texturesliderbar colordiffuse="80FFFFFF">white.png</texturesliderbar>

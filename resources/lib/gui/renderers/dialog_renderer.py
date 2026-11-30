@@ -155,6 +155,8 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
     def onClick(self, control_id):
         if control_id == self.SERVICES_ID:
             self._activate(self.getControl(self.SERVICES_ID).getSelectedPosition())
+            # zapamatovat hned, i když se okno zavře bez výběru streamu
+            settings[SETTINGS.STREAM_PROVIDER_TAB] = self.services[self.active]['key']
         elif control_id == self.LIST_ID:
             pos = self.getControl(self.LIST_ID).getSelectedPosition()
             if pos >= 0:
