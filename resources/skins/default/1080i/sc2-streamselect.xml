@@ -72,7 +72,7 @@
         <control type="label" id="12">
             <left>20</left>
             <top>80</top>
-            <width>280</width>
+            <width>200</width>
             <height>40</height>
             <font>font13</font>
             <textcolor>FF4FB8E8</textcolor>
@@ -82,25 +82,25 @@
         <control type="image">
             <left>20</left>
             <top>125</top>
-            <width>280</width>
+            <width>200</width>
             <height>635</height>
             <texture colordiffuse="66000000">white.png</texture>
         </control>
         <control type="list" id="10">
             <left>20</left>
             <top>135</top>
-            <width>280</width>
+            <width>200</width>
             <height>615</height>
             <onright>6</onright>
             <onleft>noop</onleft>
             <onup>10</onup>
             <ondown>10</ondown>
             <scrolltime>200</scrolltime>
-            <itemlayout height="120" width="280">
+            <itemlayout height="120" width="200">
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>280</width>
+                    <width>200</width>
                     <height>110</height>
                     <texture colordiffuse="30FFFFFF">white.png</texture>
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
@@ -114,20 +114,20 @@
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
                 <control type="image">
-                    <left>18</left>
-                    <top>10</top>
-                    <width>250</width>
-                    <height>90</height>
+                    <left>12</left>
+                    <top>15</top>
+                    <width>180</width>
+                    <height>80</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[ListItem.Icon]</texture>
                     <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true)">Conditional</animation>
                 </control>
             </itemlayout>
-            <focusedlayout height="120" width="280">
+            <focusedlayout height="120" width="200">
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>280</width>
+                    <width>200</width>
                     <height>110</height>
                     <texture colordiffuse="FF2E7AA3">white.png</texture>
                     <visible>Control.HasFocus(10)</visible>
@@ -141,10 +141,10 @@
                     <visible>String.IsEqual(ListItem.Property(active),true)</visible>
                 </control>
                 <control type="image">
-                    <left>18</left>
-                    <top>10</top>
-                    <width>250</width>
-                    <height>90</height>
+                    <left>12</left>
+                    <top>15</top>
+                    <width>180</width>
+                    <height>80</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$INFO[ListItem.Icon]</texture>
                     <animation effect="fade" start="100" end="55" time="0" condition="!String.IsEqual(ListItem.Property(active),true) + !Control.HasFocus(10)">Conditional</animation>
@@ -154,16 +154,16 @@
 
         <!-- Streamy (velikosti jako DialogSelect v Estuary) -->
         <control type="image">
-            <left>315</left>
+            <left>235</left>
             <top>80</top>
-            <width>910</width>
+            <width>990</width>
             <height>680</height>
             <texture colordiffuse="66000000">white.png</texture>
         </control>
         <control type="list" id="6">
-            <left>315</left>
+            <left>235</left>
             <top>80</top>
-            <width>910</width>
+            <width>990</width>
             <height>680</height>
             <onleft>10</onleft>
             <onright>8</onright>
@@ -171,7 +171,7 @@
             <ondown>6</ondown>
             <pagecontrol>60</pagecontrol>
             <scrolltime>200</scrolltime>
-            <itemlayout height="125" width="910">
+            <itemlayout height="125" width="990">
                 <control type="image">
                     <left>12</left>
                     <top>7</top>
@@ -183,7 +183,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>755</width>
+                    <width>835</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -193,18 +193,18 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>755</width>
+                    <width>835</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFA0A0A0</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
             </itemlayout>
-            <focusedlayout height="125" width="910">
+            <focusedlayout height="125" width="990">
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>910</width>
+                    <width>990</width>
                     <height>125</height>
                     <texture colordiffuse="FF2E7AA3">white.png</texture>
                     <visible>Control.HasFocus(6)</visible>
@@ -212,7 +212,7 @@
                 <control type="image">
                     <left>0</left>
                     <top>0</top>
-                    <width>910</width>
+                    <width>990</width>
                     <height>125</height>
                     <texture colordiffuse="30FFFFFF">white.png</texture>
                     <visible>!Control.HasFocus(6)</visible>
@@ -228,7 +228,7 @@
                 <control type="label">
                     <left>135</left>
                     <top>0</top>
-                    <width>755</width>
+                    <width>835</width>
                     <height>60</height>
                     <font>font14</font>
                     <aligny>center</aligny>
@@ -239,7 +239,7 @@
                 <control type="textbox">
                     <left>135</left>
                     <top>50</top>
-                    <width>755</width>
+                    <width>835</width>
                     <height>67</height>
                     <font>font12</font>
                     <textcolor>FFFFFFFF</textcolor>
