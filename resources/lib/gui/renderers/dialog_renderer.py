@@ -127,7 +127,7 @@ class ServicesStreamDialog(xbmcgui.WindowXMLDialog):
         services_list = self.getControl(self.SERVICES_ID)
         services_list.reset()
         for s in self.services:
-            item = xbmcgui.ListItem(label='{0} ({1})'.format(s['label'], len(s['streams'])))
+            item = xbmcgui.ListItem(label=s['label'])  # zobrazuje se jen ikona, počet je pod Zrušit
             item.setArt({'icon': s['icon'], 'thumb': s['icon']})
             services_list.addItem(item)
         services_list.selectItem(self.active)
