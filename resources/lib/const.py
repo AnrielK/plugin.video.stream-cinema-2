@@ -50,7 +50,10 @@ class URL:
 
 
 class AUTH:
-    TOKEN = '9ajdu4xyn1ig8nxsodr3'
+    # Přístupový klíč k API už není v kódu (doplněk je ve veřejném repozitáři,
+    # klíč by si přečetl každý). Uživatel ho zadá v Nastavení → Zdroj
+    # (SETTINGS.API_KEY): společný token od správce serveru nebo osobní kód k….
+    pass
 
 
 class GENERAL:
@@ -862,6 +865,7 @@ class SETTINGS:
     DEBUG = 'debug'
     PROVIDER_NAME = 'provider.name'
     PROVIDER_USERNAME = 'provider.username'
+    API_KEY = 'scc.api_key'
     PROVIDER_PASSWORD = 'provider.password'
     PROVIDER_TOKEN = 'provider.token'
     PROVIDER_LOGGED_IN = 'provider.logged_in'
@@ -1004,6 +1008,7 @@ settings_type_map = {
     SETTINGS.LITE_MODE: SETTING_TYPE.BOOL,
     SETTINGS.DOWNLOADS_NOTIFY: SETTING_TYPE.INTEGER,
     SETTINGS.PROVIDER_USERNAME: SETTING_TYPE.TEXT,
+    SETTINGS.API_KEY: SETTING_TYPE.TEXT,
     SETTINGS.NEWS_LIMIT: SETTING_TYPE.INTEGER,
     SETTINGS.EXPLICIT_CONTENT: SETTING_TYPE.BOOL,
     SETTINGS.MOVIE_LIBRARY_FOLDER: SETTING_TYPE.FOLDER,
@@ -1365,6 +1370,9 @@ class LANG:
     HELLSPY_STREAM_UNAVAILABLE = 32515
     HELLSPY_RATE_LIMITED = 32516
     STREAMS_FOUND = 32517
+    API_KEY = 32518
+    API_KEY_PROMPT = 32519
+    API_KEY_INVALID = 32520
     WATCH_HISTORY = 30254
     BY_STUDIO = 30255
     BY_YEAR = 30256

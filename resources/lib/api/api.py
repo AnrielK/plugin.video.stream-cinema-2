@@ -8,6 +8,7 @@ from threading import Thread
 
 import requests
 
+from resources.lib.auth.api_key import ensure_api_key, invalid_api_key
 from resources.lib.compatibility import decode_utf
 from resources.lib.const import ENDPOINT, GENERAL, ORDER, SORT, QUERY, FILTER, HTTP_METHOD, STRINGS, AUTH, SETTINGS, \
     LANG, CACHE, MEDIA_TYPE
@@ -56,7 +57,7 @@ class API(object):
         headers = settings.common_headers()
         params = {}
         if 'access_token' not in url_path:
-            params.update({'access_token': AUTH.TOKEN})
+            params.update({'access_token': ensure_api_key()})
         if not CACHE.ALLOW:
             params.update({'d': random.randint(100, 9999)})
 
@@ -107,6 +108,11 @@ class API(object):
             response.raise_for_status()
             return response.json(), response
         except requests.exceptions.HTTPError as e:
+            if getattr(e.response, 'status_code', None) == 401:
+                # Chybějící nebo neplatný přístupový klíč (Nastavení → Zdroj)
+                logger.error(e)
+                invalid_api_key()
+                return None, None
             if not silent:
                 InfoDialog(get_string(LANG.HTTP_ERROR), icon=InfoDialogType.ERROR).notify()
                 logger.error(e)

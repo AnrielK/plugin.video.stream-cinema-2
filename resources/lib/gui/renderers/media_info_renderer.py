@@ -3,6 +3,7 @@ import re
 from datetime import datetime
 
 from resources.lib.compatibility import encode_utf
+from resources.lib.auth.api_key import api_key
 from resources.lib.const import GENERAL, SETTINGS, STRINGS, lang_code_gui, ROUTE, languages, LANG_CODE, COLOR, \
     DOWNLOAD_STATUS, MEDIA_TYPE, LANG, ENDPOINT, AUTH, URL, MEDIA_RATING
 from resources.lib.gui.translation import translate
@@ -216,7 +217,7 @@ class MediaInfoRenderer:
 
         for art_name in ['fanart', 'poster']:
             if result['art'][art_name] is None:
-                result['art'][art_name] = Url(URL.API + ENDPOINT.ARTWORK.format(media['_id'], art_name) + '?access_token=' + AUTH.TOKEN)()
+                result['art'][art_name] = Url(URL.API + ENDPOINT.ARTWORK.format(media['_id'], art_name) + '?access_token=' + api_key())()
 
         return info_labels, info_labels.pop('art')
 
