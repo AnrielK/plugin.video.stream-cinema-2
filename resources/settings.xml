@@ -98,7 +98,9 @@
 
     <!-- Source -->
     <category label="30011">
-        <setting id="scc.api_key" type="text" label="32518" default="" />
+        <setting id="scc.api_key" type="text" label="32518" default="" option="hidden" />
+        <setting type="sep" />
+        <setting label="30000" type="lsep" />
         <setting id="provider.name" type="select" label="30103" lvalues="30104|32500|32510" default="0" />
         <setting id="provider.username" type="text" label="30101" default="" enable="false" visible="eq(-1,0)" />
         <setting id="provider.password" label="30102" type="text" default="" option="hidden" enable="false" visible="eq(-2,0)" />
