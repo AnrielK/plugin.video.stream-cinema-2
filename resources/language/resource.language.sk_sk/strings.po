@@ -3438,3 +3438,15 @@ msgstr "Hellspy obmedzuje počet požiadaviek, skúste to o pár minút"
 msgctxt "#32517"
 msgid "Streams: {count}"
 msgstr "Nájdených streamov: {count}"
+
+msgctxt "#32518"
+msgid "Stream Cinema access key"
+msgstr "Prístupový kľúč Stream Cinema"
+
+msgctxt "#32519"
+msgid "Enter the access key from the server admin (or a personal code k…)"
+msgstr "Zadaj prístupový kľúč od správcu servera (alebo osobný kód k…)"
+
+msgctxt "#32520"
+msgid "Invalid access key – enter a new one in Settings → Source"
+msgstr "Neplatný prístupový kľúč – zadaj nový v Nastavenia → Zdroj"

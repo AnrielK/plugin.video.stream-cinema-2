@@ -3553,3 +3553,15 @@ msgstr ""
 msgctxt "#32517"
 msgid "Streams: {count}"
 msgstr ""
+
+msgctxt "#32518"
+msgid "Stream Cinema access key"
+msgstr ""
+
+msgctxt "#32519"
+msgid "Enter the access key from the server admin (or a personal code k…)"
+msgstr ""
+
+msgctxt "#32520"
+msgid "Invalid access key – enter a new one in Settings → Source"
+msgstr ""
